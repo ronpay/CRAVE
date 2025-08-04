@@ -1,0 +1,28 @@
+hydra:
+  output_subdir: null
+  run:  
+    dir: /tmp
+train:
+data:
+  task: binary
+  num_pos: 15
+  num_neg: 20
+para:
+  fea_dim: 256
+  lambd: 1.0
+  gamma: 0.1
+  omega: 10
+opt:
+  name: AdamW
+  lr: 5e-4
+  weight_decay: 5e-4
+sche:
+  name: DummyLR
+
+num_epoch: 50
+batch_size: 128
+seed: 2025
+model: CRAVE
+dataset: FakeTT
+type: default
+patience: 5
